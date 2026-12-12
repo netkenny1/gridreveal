@@ -8,6 +8,7 @@ grid, slow then fast, and the real picture is revealed at the end.
 | `src/gridreveal.py` | 2D version, renders a finished 20 s video in about 15 s. Also holds the shared cut logic and the sound. |
 | `src/render3d.py` | 3D version in Blender (the `bpy` module, Cycles on CPU). Writes PNG frames and `timeline.json`. About 80 minutes for a 35 s video on 4 cores. |
 | `src/assemble.py` | Upscales the 3D frames to 1080x1920, adds the text, counter and sound, encodes the mp4. |
+| `src/analyze.py` | Breaks a video file down for study: cuts, motion per second, sound hits, end hold, loop check, plus frame sheets of the hook, the whole video and the ending. Takes a file, not a link. |
 | `src/post.py` | Posts a finished video through the Zernio API. `--dry` posts nothing. |
 
 ## Setup
