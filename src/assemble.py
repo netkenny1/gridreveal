@@ -44,7 +44,7 @@ def main():
     ff = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
          "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", wav,
-         "-vf", "unsharp=5:5:0.6", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
+         "-vf", "unsharp=5:5:0.6", "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-maxrate", "6M", "-bufsize", "12M",
          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
          "-shortest", a.out], stdin=subprocess.PIPE)
     last = None
