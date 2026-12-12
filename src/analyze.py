@@ -104,10 +104,11 @@ def analyze(path, out_dir):
             lag = lo + int(np.argmax(ac[lo:hi]))
             if ac[lag] > 0.15 * ac[0]:
                 tempo = round(60 * 20 / lag)
-        sec = [round(float(db[s * 20:(s + 1) * 20].mean()), 1) for s in range(n // 20)]
+        # loudness of each second from its average power, so short hits in a quiet second still count
+        sec = [round(float(10 * np.log10((rms[s * 20:(s + 1) * 20] ** 2).mean() + 1e-12)), 1) for s in range(n // 20)]
         rep["sound"] = {
             "loudness_db_per_second": sec,
-            "silent_seconds": round(float((db < -50).sum() / 20), 1),
+            "silent_seconds": sum(1 for v in sec if v < -50),
             "hits": len(hits), "hit_times": hits[:80],
             "hits_per_second_first_half": round(sum(h < dur / 2 for h in hits) / (dur / 2), 2),
             "hits_per_second_second_half": round(sum(h >= dur / 2 for h in hits) / (dur / 2), 2),
